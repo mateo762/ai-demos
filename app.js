@@ -29,13 +29,19 @@ function activateTab(tab, focus = false) {
   if (focus) tab.focus();
 }
 tabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => activateTab(tab));
+  tab.addEventListener("click", () => {
+    activateTab(tab);
+    history.replaceState(null, "", `#${tab.dataset.tab}`);
+  });
   tab.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const dir = e.key === "ArrowRight" ? 1 : -1;
     activateTab(tabs[(i + dir + tabs.length) % tabs.length], true);
   });
 });
+/* Deep links: /ai-demos/#rag, #agent and #doc open the matching demo. */
+const initialTab = tabs.find((t) => `#${t.dataset.tab}` === location.hash);
+if (initialTab) activateTab(initialTab);
 
 /* =====================================================================
    DEMO 1 — RAG Document Q&A
