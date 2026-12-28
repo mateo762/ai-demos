@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive AI demos by Mateo E. — RAG document Q&A, an AI agent with tool use, and document intelligence. Test them in your browser, no sign-up.">
+  <title>Mateo E. — Interactive AI Demos | RAG, AI Agents, Document Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M9 23V9l7 8 7-8v14' fill='none' stroke='%232dd4bf' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#demos">Skip to demos</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Mateo E. — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 23V9l7 8 7-8v14"/></svg>
+        <span><strong>Mateo E.</strong><small>AI Engineer · Azure · Python</small></span>
+      </a>
+      <nav class="header-links" aria-label="External links">
+        <a href="https://www.upwork.com/freelancers/~01883c6ce136383e22" target="_blank" rel="noopener">Upwork profile</a>
+        <a href="https://github.com/mateo762" target="_blank" rel="noopener">GitHub</a>
+        <a class="button button-small" href="#demos">Try the demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Personal interactive demos · No sign-up · Nothing leaves your device</p>
+      <h1>Interactive AI demos you can test in your browser</h1>
+      <p class="hero-lede">
+        I build production LLM systems — RAG, AI agents and AI integrations — on Azure and AWS.
+        Rather than screenshots, here are three working demos of the patterns I ship for clients.
+        Ask questions, break them, inspect how they work.
+      </p>
+      <ul class="hero-facts">
+        <li>Cloud Solution Architect at Microsoft (~3 years)</li>
+        <li>MSc Data Science, EPFL</li>
+        <li>Fluent English · Native Spanish &amp; French</li>
+      </ul>
+      <div class="honesty-card" role="note">
+        <strong>Honest by design:</strong> these demos run entirely in your browser — no API keys, no server,
+        no data sent anywhere. Retrieval and extraction are real algorithms (TF-IDF, chunking, tool orchestration),
+        but no live LLM is answering. In production I deploy the same architecture with Azure OpenAI,
+        Azure AI Search or pgvector, evaluation, monitoring and private networking.
+      </div>
+    </section>
+
+    <section id="demos" class="wrap demos-section">
+      <div class="tabs" role="tablist" aria-label="AI demos">
+        <button class="tab is-active" role="tab" id="tab-rag" aria-controls="panel-rag" aria-selected="true" data-tab="rag">
+          <span class="tab-number">01</span> RAG Document Q&amp;A
+        </button>
+        <button class="tab" role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="false" tabindex="-1" data-tab="agent">
+          <span class="tab-number">02</span> AI Agent with Tool Use
+        </button>
+        <button class="tab" role="tab" id="tab-doc" aria-controls="panel-doc" aria-selected="false" tabindex="-1" data-tab="doc">
+          <span class="tab-number">03</span> Document Intelligence
+        </button>
+      </div>
+
+      <!-- ============ DEMO 1: RAG ============ -->
+      <section class="panel is-active" role="tabpanel" id="panel-rag" aria-labelledby="tab-rag" data-panel="rag">
+        <div class="panel-intro">
+          <h2>RAG Document Q&amp;A</h2>
+          <p>
+            Ask questions over a small document collection. Documents are chunked with overlap,
+            indexed with TF-IDF, and answers are composed extractively from the best-matching
+            sentences — with citations you can verify. Add your own text or upload
+            <code>.txt</code>/<code>.md</code> files; they never leave this page.
+          </p>
+        </div>
+
+        <div class="rag-grid">
+          <div class="card chat-card">
+            <div class="chat-log" id="rag-chat" aria-live="polite" aria-label="RAG chat answers">
+              <div class="msg msg-bot">
+                <p>Hi — I answer only from the documents on the right. Try one of the suggested questions, or ask your own. If the answer is not in the documents, I will say so instead of guessing.</p>
+              </div>
+            </div>
+            <div class="suggestions" id="rag-suggestions" aria-label="Suggested questions"></div>
+            <form class="chat-form" id="rag-form">
+              <label class="sr-only" for="rag-input">Ask a question about the documents</label>
+              <input id="rag-input" type="text" autocomplete="off"
+                     placeholder="e.g. How many days of annual leave do employees get?">
+              <button class="button" type="submit">Ask</button>
+            </form>
+          </div>
+
+          <aside class="rag-side">
+            <div class="card">
+              <h3>Knowledge base <span class="badge">sample data</span></h3>
+              <ul class="doc-list" id="rag-docs"></ul>
+              <dl class="stats" id="rag-stats">
+                <div><dt>Documents</dt><dd id="stat-docs">–</dd></div>
+                <div><dt>Chunks</dt><dd id="stat-chunks">–</dd></div>
+                <div><dt>Vocabulary</dt><dd id="stat-vocab">–</dd></div>
+              </dl>
+              <form id="rag-add-form" class="stack-form">
+                <label for="rag-add-title">Add your own document</label>
+                <input id="rag-add-title" type="text" placeholder="Document title" autocomplete="off">
+                <label class="sr-only" for="rag-add-text">Document text</label>
+                <textarea id="rag-add-text" rows="4" placeholder="Paste text here, then ask questions about it…"></textarea>
+                <div class="row">
+                  <button class="button button-secondary" type="submit">Add document</button>
+                  <label class="button button-ghost file-button">
+                    Upload .txt / .md
+                    <input id="rag-upload" type="file" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
+                  </label>
+                </div>
+                <p class="hint" id="rag-add-status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Retrieved chunks</h3>
+              <p class="hint">The exact passages behind the last answer, with cosine similarity scores.</p>
+              <div id="rag-chunks"><p class="hint">Ask a question to see retrieval in action.</p></div>
+            </div>
+
+            <div class="card">
+              <h3>Retrieval evaluation</h3>
+              <p class="hint">Runs preset questions with known source documents and reports whether the top retrieved chunk comes from the right document — the same idea as hit-rate evaluation in production RAG.</p>
+              <button class="button button-secondary" id="rag-eval-btn" type="button">Run evaluation</button>
+              <div id="rag-eval-results" aria-live="polite"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ DEMO 2: AGENT ============ -->
+      <section class="panel" role="tabpanel" id="panel-agent" aria-labelledby="tab-agent" data-panel="agent" hidden>
+        <div class="panel-intro">
+          <h2>AI Agent with Tool Use</h2>
+          <p>
+            A support &amp; operations agent over a <strong>mock orders database</strong> (sample data, shown below).
+            It parses your request, plans a sequence of tool calls, executes them and answers from the results.
+            Every step is traced so you can audit exactly what the agent did — the same pattern I use with
+            LLM function-calling in production, here with deterministic parsing so it runs offline.
+          </p>
+        </div>
+
+        <div class="agent-grid">
+          <div class="card chat-card">
+            <div class="chat-log" id="agent-chat" aria-live="polite" aria-label="Agent answers">
+              <div class="msg msg-bot">
+                <p>I can look up orders, check stock, calculate refunds and create support tickets. Try an example below — the refund one shows a multi-step plan.</p>
+              </div>
+            </div>
+            <div class="suggestions" id="agent-suggestions" aria-label="Example requests"></div>
+            <form class="chat-form" id="agent-form">
+              <label class="sr-only" for="agent-input">Ask the agent</label>
+              <input id="agent-input" type="text" autocomplete="off"
+                     placeholder="e.g. What is the status of order ORD-1003?">
+              <button class="button" type="submit">Run agent</button>
+            </form>
+          </div>
+
+          <aside class="agent-side">
+            <div class="card">
+              <h3>Execution trace</h3>
+              <ol class="trace" id="agent-trace">
+                <li class="hint">Tool calls will appear here, step by step.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <h3>Mock database <span class="badge">sample data</span></h3>
+              <div class="table-wrap">
+                <table id="orders-table">
+                  <thead><tr><th>Order</th><th>Customer</th><th>Item</th><th>Status</th><th>Total</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="hint" id="inventory-line"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ DEMO 3: DOCUMENT INTELLIGENCE ============ -->
+      <section class="panel" role="tabpanel" id="panel-doc" aria-labelledby="tab-doc" data-panel="doc" hidden>
+        <div class="panel-intro">
+          <h2>Document Intelligence</h2>
+          <p>
+            Paste an invoice, contract or any business document. The demo classifies it, extracts structured
+            fields, writes an extractive summary and flags clauses worth a second look — then gives you clean JSON.
+            In production this becomes Azure AI Document Intelligence + an LLM with schema validation.
+          </p>
+        </div>
+
+        <div class="doc-grid">
+          <div class="card">
+            <div class="row row-between">
+              <h3>Document</h3>
+              <div class="row">
+                <button class="button button-secondary button-small" id="doc-sample-invoice" type="button">Sample invoice</button>
+                <button class="button button-secondary button-small" id="doc-sample-contract" type="button">Sample contract</button>
+              </div>
+            </div>
+            <label class="sr-only" for="doc-input">Document text</label>
+            <textarea id="doc-input" rows="18" spellcheck="false"></textarea>
+            <button class="button" id="doc-analyze" type="button">Analyze document</button>
+          </div>
+
+          <div class="doc-results">
+            <div class="card">
+              <h3>Analysis</h3>
+              <div id="doc-summary" aria-live="polite"><p class="hint">Choose a sample or paste your own text, then analyze.</p></div>
+            </div>
+            <div class="card">
+              <div class="row row-between">
+                <h3>Structured output</h3>
+                <button class="button button-secondary button-small" id="doc-copy" type="button">Copy JSON</button>
+              </div>
+              <pre class="json-out" id="doc-json" tabindex="0">{}</pre>
+              <p class="hint" id="doc-copy-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="wrap architecture">
+      <h2>From demo to production</h2>
+      <p class="section-lede">
+        The demos are deliberately small and offline. The architecture behind them is the same one I deploy
+        for enterprise and public-sector clients — with the production pieces swapped in:
+      </p>
+      <div class="arch-grid">
+        <article class="card">
+          <h3>Retrieval</h3>
+          <p><strong>Here:</strong> TF-IDF cosine similarity over in-browser chunks.</p>
+          <p><strong>Production:</strong> embeddings + hybrid search in Azure AI Search or PostgreSQL/pgvector, reranking, and access control per document.</p>
+        </article>
+        <article class="card">
+          <h3>Generation &amp; agents</h3>
+          <p><strong>Here:</strong> extractive answers and deterministic tool routing, fully auditable.</p>
+          <p><strong>Production:</strong> Azure OpenAI / AWS Bedrock with function calling, guardrails, structured outputs and human approval for sensitive actions.</p>
+        </article>
+        <article class="card">
+          <h3>Quality &amp; operations</h3>
+          <p><strong>Here:</strong> a hit-rate check over preset questions.</p>
+          <p><strong>Production:</strong> evaluation sets, groundedness checks, tracing, cost controls, CI/CD, monitoring and private networking on Azure.</p>
+        </article>
+      </div>
+      <div class="cta card">
+        <div>
+          <h3>Want this pattern on your documents or workflows?</h3>
+          <p>Happy to start with a small paid pilot — for example a RAG proof-of-concept over your documents — before a larger engagement. Available 15–20 hrs/week for part-time or project-based work.</p>
+        </div>
+        <a class="button" href="https://www.upwork.com/freelancers/~01883c6ce136383e22" target="_blank" rel="noopener">Hire me on Upwork</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Mateo E. — Personal demos, not client work. Sample data is fictional; your input never leaves your browser.</p>
+      <p><a href="https://github.com/mateo762" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.upwork.com/freelancers/~01883c6ce136383e22" target="_blank" rel="noopener">Upwork</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
