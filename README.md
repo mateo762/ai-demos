@@ -1,4 +1,4 @@
-# Interactive AI Demos — Mateo E.
+# Interactive AI Demos, Mateo E.
 
 Three working AI demos you can test in your browser, built as a personal portfolio
 project for [my Upwork profile](https://www.upwork.com/freelancers/~01883c6ce136383e22).
@@ -6,7 +6,7 @@ project for [my Upwork profile](https://www.upwork.com/freelancers/~01883c6ce136
 **Live demo:** https://mateo762.github.io/ai-demos/
 
 > **Honest scope:** these are personal demos, not client work. They run entirely
-> in the browser — no server, no API keys, no data leaves your device. The
+> in the browser, no server, no API keys, no data leaves your device. The
 > algorithms are real (chunking, TF-IDF retrieval, tool orchestration, field
 > extraction) but deliberately small, and **no live LLM is answering**. The
 > point is to show the architecture and engineering patterns I deploy in
@@ -18,7 +18,7 @@ project for [my Upwork profile](https://www.upwork.com/freelancers/~01883c6ce136
 ### 1. RAG Document Q&A
 Ask questions over a small document collection (three fictional sample
 documents: an employee handbook, a product support guide, a security policy).
-You can also paste your own text or upload `.txt` / `.md` files — they are
+You can also paste your own text or upload `.txt` / `.md` files, they are
 indexed locally and never uploaded anywhere.
 
 - **Chunking:** documents are split by paragraph, then sentences are grouped
@@ -28,7 +28,7 @@ indexed locally and never uploaded anywhere.
 - **Retrieval:** each chunk becomes a TF-IDF vector (term frequency × inverse
   document frequency, with sublinear TF scaling and L2 normalization). The
   question is vectorized the same way and ranked by cosine similarity.
-- **Answering:** extractive — sentences from the top chunks are scored against
+- **Answering:** extractive, sentences from the top chunks are scored against
   the question and the best few are returned with citations
   (`[Document · chunk n]`). Below a similarity threshold the demo refuses
   instead of guessing, mirroring the groundedness behaviour you want from a
@@ -38,14 +38,14 @@ indexed locally and never uploaded anywhere.
   vocabulary).
 - **Evaluation:** a built-in hit-rate check runs preset questions with known
   source documents and reports whether the top-1 chunk comes from the right
-  document — a miniature version of retrieval evaluation.
+  document, a miniature version of retrieval evaluation.
 
 ### 2. AI Agent with Tool Use
 A support/operations agent over a mock orders database (6 orders, shown on the
 page so you can verify its answers).
 
 - **Tools:** `search_order`, `get_customer`, `calculate_refund`,
-  `create_ticket`, `check_inventory` — small, single-purpose, validated
+  `create_ticket`, `check_inventory`, small, single-purpose, validated
   functions, which is how agent tools should be designed.
 - **Planning:** a deterministic intent parser turns a request into an ordered
   tool plan. Example: *"The headphones in order ORD-1001 arrived damaged, I
@@ -69,7 +69,7 @@ Paste an invoice, contract or any business document (two samples included).
   kept in original order.
 - **Clause flagging:** termination, liability, penalties, late-payment
   interest, confidentiality, IP, auto-renewal, indemnification, suspension.
-- **Structured output:** clean JSON with a copy button — ready to feed a
+- **Structured output:** clean JSON with a copy button, ready to feed a
   downstream system.
 
 ## Run locally
@@ -102,7 +102,7 @@ python3 -m http.server 8000
 
 ## Limitations (by design)
 
-- TF-IDF matches words, not meaning — paraphrases with no shared vocabulary
+- TF-IDF matches words, not meaning, paraphrases with no shared vocabulary
   can miss. That is exactly what embeddings fix in production.
 - Extractive answers quote the documents; they do not synthesize like an LLM.
 - The agent understands the intents it was built for and asks for
@@ -113,12 +113,12 @@ python3 -m http.server 8000
 ## About me
 
 AI Engineer and Cloud Solution Architect at Microsoft (~3 years), MSc in Data
-Science from EPFL. I build production LLM systems — RAG, AI agents and AI
-integrations — on Azure and AWS, for enterprise and public-sector clients.
+Science from EPFL. I build production LLM systems, RAG, AI agents and AI
+integrations, on Azure and AWS, for enterprise and public-sector clients.
 Fluent in English, native in Spanish and French.
 
 - Upwork: https://www.upwork.com/freelancers/~01883c6ce136383e22
 - GitHub: https://github.com/mateo762
 
-Available 15–20 hrs/week for part-time or project-based work. Happy to start
-with a small paid pilot — for example a RAG proof-of-concept over your documents.
+Available 30+ hrs/week. Happy to start
+with a small paid pilot, for example a RAG proof-of-concept over your documents.

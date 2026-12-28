@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   Mateo E. — Interactive AI Demos
+   Mateo E.: Interactive AI Demos
    Three client-side demos. No server, no API keys, no data leaves the
    browser. The algorithms are real (chunking, TF-IDF retrieval, tool
    orchestration, field extraction) but deliberately small and honest:
@@ -44,7 +44,7 @@ const initialTab = tabs.find((t) => `#${t.dataset.tab}` === location.hash);
 if (initialTab) activateTab(initialTab);
 
 /* =====================================================================
-   DEMO 1 — RAG Document Q&A
+   DEMO 1, RAG Document Q&A
    Pipeline: documents -> chunks (with overlap) -> TF-IDF index ->
    cosine retrieval -> extractive answer with citations.
    ===================================================================== */
@@ -237,7 +237,7 @@ function renderRagDocs() {
     return `<li><span>${escapeHtml(doc.title)}</span>
       <span class="doc-meta">${count} chunks
       <button class="doc-remove" type="button" data-remove="${doc.id}" aria-label="Remove ${escapeHtml(doc.title)}" title="Remove document">✕</button></span></li>`;
-  }).join("") || `<li class="hint">No documents yet — add one below.</li>`;
+  }).join("") || `<li class="hint">No documents yet, add one below.</li>`;
   $("#stat-docs").textContent = rag.docs.length;
   $("#stat-chunks").textContent = rag.chunks.length;
   $("#stat-vocab").textContent = rag.idf.size;
@@ -267,7 +267,7 @@ function askRag(question) {
   renderRetrieved(results.filter((r) => r.score > 0));
   if (!sentences.length) {
     addMessage(ragChat, "bot",
-      `<p>I could not find that in the documents. This demo only answers from its knowledge base — try rephrasing, or add a document that covers it.</p>`);
+      `<p>I could not find that in the documents. This demo only answers from its knowledge base, try rephrasing, or add a document that covers it.</p>`);
     return;
   }
   const citations = [...new Map(sentences.map((s) => [`${s.chunk.docTitle}·${s.chunk.index}`, s.chunk])).values()]
@@ -345,7 +345,7 @@ $("#rag-eval-btn").addEventListener("click", () => {
   const rows = RAG_EVAL.map(({ q, expect }) => {
     const top = retrieve(q, 1)[0];
     const hit = Boolean(top && top.chunk.docTitle.includes(expect));
-    return { q, expect, got: top ? top.chunk.docTitle : "—", score: top ? top.score : 0, hit };
+    return { q, expect, got: top ? top.chunk.docTitle : "-", score: top ? top.score : 0, hit };
   });
   const hits = rows.filter((r) => r.hit).length;
   $("#rag-eval-results").innerHTML = `
@@ -354,7 +354,7 @@ $("#rag-eval-btn").addEventListener("click", () => {
       <td>${escapeHtml(r.got)}<br><span class="hint">cosine ${r.score.toFixed(3)}</span></td>
       <td class="${r.hit ? "hit" : "miss"}">${r.hit ? "Hit" : "Miss"}</td></tr>`).join("")}</tbody></table>
     <p class="eval-score">Hit rate: ${hits}/${rows.length} (${Math.round((hits / rows.length) * 100)}%)</p>
-    <p class="hint">Note: if you removed a sample document, its questions will miss — that is the evaluation doing its job.</p>`;
+    <p class="hint">Note: if you removed a sample document, its questions will miss, that is the evaluation doing its job.</p>`;
 });
 
 SAMPLE_DOCS.forEach((doc) => rag.docs.push({ id: rag.nextId++, ...doc }));
@@ -362,7 +362,7 @@ rebuildIndex();
 renderRagDocs();
 
 /* =====================================================================
-   DEMO 2 — AI Agent with Tool Use
+   DEMO 2, AI Agent with Tool Use
    A deterministic planner + tool registry over mock data. In production
    the planner is an LLM with function calling; the tools, validation and
    trace look exactly like this.
@@ -385,7 +385,7 @@ const INVENTORY = {
 let ticketCounter = 5000;
 const eur = (n) => `€${n.toFixed(2)}`;
 
-/* Tools: small, single-purpose, validated — the unit of agent design. */
+/* Tools: small, single-purpose, validated, the unit of agent design. */
 const TOOLS = {
   search_order({ order_id }) {
     const order = ORDERS.find((o) => o.id === order_id);
@@ -510,7 +510,7 @@ async function runAgent(request) {
   const plan = planAgent(request);
   agentTrace.innerHTML = plan.steps.length
     ? ""
-    : `<li class="hint">No tool plan matched this request — the agent asked for clarification instead of guessing.</li>`;
+    : `<li class="hint">No tool plan matched this request, the agent asked for clarification instead of guessing.</li>`;
 
   const results = [];
   try {
@@ -559,10 +559,10 @@ $("#orders-table tbody").innerHTML = ORDERS.map((o) =>
   `<tr><td>${o.id}</td><td>${escapeHtml(o.customer)}</td><td>${escapeHtml(o.item)}</td><td>${o.status}</td><td>${eur(o.total)}</td></tr>`
 ).join("");
 $("#inventory-line").textContent =
-  "Inventory: " + Object.entries(INVENTORY).map(([k, v]) => `${k} — ${v}`).join(" · ");
+  "Inventory: " + Object.entries(INVENTORY).map(([k, v]) => `${k}, ${v}`).join(" · ");
 
 /* =====================================================================
-   DEMO 3 — Document Intelligence
+   DEMO 3, Document Intelligence
    Classification by keyword scoring, field extraction with patterns,
    extractive summary by sentence scoring, clause flagging.
    ===================================================================== */
@@ -618,15 +618,15 @@ const DOC_TYPES = {
   email: ["dear", "regards", "subject:", "hi ", "thanks,", "best,"],
 };
 const RISK_KEYWORDS = [
-  ["termination", "Termination clause — check notice period and exit costs."],
-  ["liability", "Liability clause — check the cap and exclusions."],
-  ["penalty", "Penalty mentioned — verify amount and trigger."],
-  ["late payment", "Late-payment terms — check interest rate."],
+  ["termination", "Termination clause, check notice period and exit costs."],
+  ["liability", "Liability clause, check the cap and exclusions."],
+  ["penalty", "Penalty mentioned, verify amount and trigger."],
+  ["late payment", "Late-payment terms, check interest rate."],
   ["interest of", "Interest charges mentioned."],
   ["confidential", "Confidentiality obligations present."],
-  ["intellectual property", "IP ownership clause — verify who owns deliverables."],
-  ["auto-renew", "Auto-renewal — diarise the cancellation window."],
-  ["indemnif", "Indemnification clause — legal review advised."],
+  ["intellectual property", "IP ownership clause, verify who owns deliverables."],
+  ["auto-renew", "Auto-renewal, diarise the cancellation window."],
+  ["indemnif", "Indemnification clause, legal review advised."],
   ["suspend", "Suspension rights mentioned."],
 ];
 
@@ -751,7 +751,7 @@ $("#doc-copy").addEventListener("click", async () => {
     await navigator.clipboard.writeText(JSON.stringify(lastDocJson, null, 2));
     status.textContent = "JSON copied to clipboard.";
   } catch {
-    status.textContent = "Clipboard unavailable in this browser — select the JSON and copy manually.";
+    status.textContent = "Clipboard unavailable in this browser, select the JSON and copy manually.";
   }
 });
 

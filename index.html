@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive AI demos by Mateo E. — RAG document Q&A, an AI agent with tool use, and document intelligence. Test them in your browser, no sign-up.">
-  <title>Mateo E. — Interactive AI Demos | RAG, AI Agents, Document Intelligence</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <meta name="description" content="Interactive AI demos by Mateo E.: RAG document Q&A, an AI agent with tool use, and document intelligence. Test them in your browser, no sign-up.">
+  <title>Mateo E.: Interactive AI Demos | RAG, AI Agents, Document Intelligence</title>
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M9 23V9l7 8 7-8v14' fill='none' stroke='%232dd4bf' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#demos">Skip to demos</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Mateo E. — home">
+      <a class="brand" href="#top" aria-label="Mateo E. home">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 23V9l7 8 7-8v14"/></svg>
         <span><strong>Mateo E.</strong><small>AI Engineer · Azure · Python</small></span>
       </a>
@@ -29,7 +29,7 @@
       <p class="eyebrow">Personal interactive demos · No sign-up · Nothing leaves your device</p>
       <h1>Interactive AI demos you can test in your browser</h1>
       <p class="hero-lede">
-        I build production LLM systems — RAG, AI agents and AI integrations — on Azure and AWS.
+        I build production LLM systems, RAG, AI agents and AI integrations, on Azure and AWS.
         Rather than screenshots, here are three working demos of the patterns I ship for clients.
         Ask questions, break them, inspect how they work.
       </p>
@@ -39,7 +39,7 @@
         <li>Fluent English · Native Spanish &amp; French</li>
       </ul>
       <div class="honesty-card" role="note">
-        <strong>Honest by design:</strong> these demos run entirely in your browser — no API keys, no server,
+        <strong>Honest by design:</strong> these demos run entirely in your browser, no API keys, no server,
         no data sent anywhere. Retrieval and extraction are real algorithms (TF-IDF, chunking, tool orchestration),
         but no live LLM is answering. In production I deploy the same architecture with Azure OpenAI,
         Azure AI Search or pgvector, evaluation, monitoring and private networking.
@@ -66,7 +66,7 @@
           <p>
             Ask questions over a small document collection. Documents are chunked with overlap,
             indexed with TF-IDF, and answers are composed extractively from the best-matching
-            sentences — with citations you can verify. Add your own text or upload
+            sentences, with citations you can verify. Add your own text or upload
             <code>.txt</code>/<code>.md</code> files; they never leave this page.
           </p>
         </div>
@@ -75,7 +75,7 @@
           <div class="card chat-card">
             <div class="chat-log" id="rag-chat" aria-live="polite" aria-label="RAG chat answers">
               <div class="msg msg-bot">
-                <p>Hi — I answer only from the documents on the right. Try one of the suggested questions, or ask your own. If the answer is not in the documents, I will say so instead of guessing.</p>
+                <p>Hi, I answer only from the documents on the right. Try one of the suggested questions, or ask your own. If the answer is not in the documents, I will say so instead of guessing.</p>
               </div>
             </div>
             <div class="suggestions" id="rag-suggestions" aria-label="Suggested questions"></div>
@@ -120,7 +120,7 @@
 
             <div class="card">
               <h3>Retrieval evaluation</h3>
-              <p class="hint">Runs preset questions with known source documents and reports whether the top retrieved chunk comes from the right document — the same idea as hit-rate evaluation in production RAG.</p>
+              <p class="hint">Runs preset questions with known source documents and reports whether the top retrieved chunk comes from the right document, the same idea as hit-rate evaluation in production RAG.</p>
               <button class="button button-secondary" id="rag-eval-btn" type="button">Run evaluation</button>
               <div id="rag-eval-results" aria-live="polite"></div>
             </div>
@@ -135,7 +135,7 @@
           <p>
             A support &amp; operations agent over a <strong>mock orders database</strong> (sample data, shown below).
             It parses your request, plans a sequence of tool calls, executes them and answers from the results.
-            Every step is traced so you can audit exactly what the agent did — the same pattern I use with
+            Every step is traced so you can audit exactly what the agent did, the same pattern I use with
             LLM function-calling in production, here with deterministic parsing so it runs offline.
           </p>
         </div>
@@ -144,7 +144,7 @@
           <div class="card chat-card">
             <div class="chat-log" id="agent-chat" aria-live="polite" aria-label="Agent answers">
               <div class="msg msg-bot">
-                <p>I can look up orders, check stock, calculate refunds and create support tickets. Try an example below — the refund one shows a multi-step plan.</p>
+                <p>I can look up orders, check stock, calculate refunds and create support tickets. Try an example below, the refund one shows a multi-step plan.</p>
               </div>
             </div>
             <div class="suggestions" id="agent-suggestions" aria-label="Example requests"></div>
@@ -183,7 +183,7 @@
           <h2>Document Intelligence</h2>
           <p>
             Paste an invoice, contract or any business document. The demo classifies it, extracts structured
-            fields, writes an extractive summary and flags clauses worth a second look — then gives you clean JSON.
+            fields, writes an extractive summary and flags clauses worth a second look, then gives you clean JSON.
             In production this becomes Azure AI Document Intelligence + an LLM with schema validation.
           </p>
         </div>
@@ -224,7 +224,7 @@
       <h2>From demo to production</h2>
       <p class="section-lede">
         The demos are deliberately small and offline. The architecture behind them is the same one I deploy
-        for enterprise and public-sector clients — with the production pieces swapped in:
+        for enterprise and public-sector clients, with the production pieces swapped in:
       </p>
       <div class="arch-grid">
         <article class="card">
@@ -246,7 +246,7 @@
       <div class="cta card">
         <div>
           <h3>Want this pattern on your documents or workflows?</h3>
-          <p>Happy to start with a small paid pilot — for example a RAG proof-of-concept over your documents — before a larger engagement. Available 15–20 hrs/week for part-time or project-based work.</p>
+          <p>Happy to start with a small paid pilot, for example a RAG proof-of-concept over your documents, before a larger engagement. Available 30+ hrs/week.</p>
         </div>
         <a class="button" href="https://www.upwork.com/freelancers/~01883c6ce136383e22" target="_blank" rel="noopener">Hire me on Upwork</a>
       </div>
@@ -255,11 +255,11 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© <span id="year"></span> Mateo E. — Personal demos, not client work. Sample data is fictional; your input never leaves your browser.</p>
+      <p>© <span id="year"></span> Mateo E., Personal demos, not client work. Sample data is fictional; your input never leaves your browser.</p>
       <p><a href="https://github.com/mateo762" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.upwork.com/freelancers/~01883c6ce136383e22" target="_blank" rel="noopener">Upwork</a></p>
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
