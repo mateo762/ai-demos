@@ -87,7 +87,7 @@ textarea { resize: vertical; }
 /* ---------- Hero ---------- */
 .hero { padding: 3.6rem 0 2.2rem; }
 .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .82rem; margin: 0 0 .8rem; }
-.hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.08; margin: 0 0 1rem; max-width: 16ch; }
+.hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.08; margin: 0 0 1rem; max-width: 21ch; }
 .hero-lede { font-size: 1.13rem; color: var(--muted); max-width: 68ch; margin: 0 0 1.2rem; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0 0 1.6rem; color: var(--text); font-weight: 600; }
 .hero-facts li::before { content: "▸ "; color: var(--accent); }
@@ -217,8 +217,10 @@ textarea { resize: vertical; }
 .footer-inner p { margin: 0; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 920px) {
-  .rag-grid, .agent-grid, .doc-grid, .arch-grid { grid-template-columns: 1fr; }
+.rag-grid > *, .agent-grid > *, .doc-grid > *, .arch-grid > * { min-width: 0; }
+.card, .msg, .trace-step { overflow-wrap: break-word; }
+@media (max-width: 1080px) {
+  .rag-grid, .agent-grid, .doc-grid, .arch-grid { grid-template-columns: minmax(0, 1fr); }
   .chat-log { max-height: none; }
 }
 @media (max-width: 560px) {
